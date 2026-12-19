@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36408.4 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StoreEase.API", "StoreEase.API\StoreEase.API.csproj", "{BB0BCF7E-8EE1-48CC-9F1C-1E2E6327C32F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BB0BCF7E-8EE1-48CC-9F1C-1E2E6327C32F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BB0BCF7E-8EE1-48CC-9F1C-1E2E6327C32F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BB0BCF7E-8EE1-48CC-9F1C-1E2E6327C32F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BB0BCF7E-8EE1-48CC-9F1C-1E2E6327C32F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {155F4734-ABC3-40F8-98AF-A9119EB5D775}
+	EndGlobalSection
+EndGlobal

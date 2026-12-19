@@ -1,0 +1,131 @@
+<div class="suppliers-page">
+
+    <div class="page-header">
+        <div>
+            <h2>Suppliers</h2>
+            <p>Manage your product suppliers</p>
+        </div>
+
+        <button class="add-btn" (click)="openAddForm()">
+            + Add Supplier
+        </button>
+    </div>
+
+    @if (showForm) {
+    <div class="form-container">
+
+        <h3>{{ isEditMode ? 'Edit Supplier' : 'Add New Supplier' }}</h3>
+
+        <form>
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Supplier Name</label>
+                    <input type="text" name="supplierName" [(ngModel)]="supplier.supplierName"
+                        placeholder="Enter supplier name">
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Person</label>
+                    <input type="text" name="contactPerson" [(ngModel)]="supplier.contactPerson"
+                        placeholder="Enter contact person">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" name="phone" [(ngModel)]="supplier.phone" placeholder="Enter phone number">
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" [(ngModel)]="supplier.email" placeholder="Enter email address">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Address</label>
+                    <textarea name="address" [(ngModel)]="supplier.address"
+                        placeholder="Enter supplier address"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="isActive" [(ngModel)]="supplier.isActive">
+                        <option [ngValue]="true">Active</option>
+                        <option [ngValue]="false">Inactive</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="button" class="cancel-btn" (click)="cancelForm()">
+                    Cancel
+                </button>
+
+                <button type="button" class="save-btn" (click)="isEditMode ? updateSupplier() : addSupplier()">
+                    {{ isEditMode ? 'Update Supplier' : 'Save Supplier' }}
+                </button>
+
+            </div>
+        </form>
+    </div>
+    }
+
+    @if (errorMessage) {
+    <div class="error-message">{{ errorMessage }}</div>
+    }
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Supplier ID</th>
+                    <th>Supplier Name</th>
+                    <th>Contact Person</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (item of suppliers; track item.supplierId) {
+                <tr>
+                    <td>{{ item.supplierId }}</td>
+                    <td>{{ item.supplierName }}</td>
+                    <td>{{ item.contactPerson }}</td>
+                    <td>{{ item.phone }}</td>
+                    <td>{{ item.email }}</td>
+                    <td>{{ item.address }}</td>
+
+                    <td>
+                        <span class="status" [class.inactive]="!item.isActive">
+                            {{ item.isActive ? 'Active' : 'Inactive' }}
+                        </span>
+                    </td>
+
+                    <td class="action-buttons">
+                        <button class="edit-btn" (click)="editSupplier(item)">
+                            Edit
+                        </button>
+
+                        <button class="delete-btn" (click)="deleteSupplier(item.supplierId)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+                } @empty {
+                <tr>
+                    <td colspan="8" class="empty-message">
+                        No suppliers found.
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

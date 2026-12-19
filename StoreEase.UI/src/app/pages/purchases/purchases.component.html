@@ -1,0 +1,99 @@
+<div class="purchase-page">
+
+    <div class="page-heading">
+        <div>
+            <h2>Purchase Management</h2>
+            <p>Manage your inventory purchases</p>
+        </div>
+    </div>
+
+    <div class="purchase-card">
+        <h3>Add New Purchase</h3>
+
+        <form (ngSubmit)="addPurchase()">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Product</label>
+                    <select name="productId" [(ngModel)]="purchase.productId" required>
+                        <option [ngValue]="0">Select Product</option>
+                        <option *ngFor="let product of products" [ngValue]="product.productId">
+                            {{ product.productName }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Supplier</label>
+                    <select name="supplierId" [(ngModel)]="purchase.supplierId" required>
+                        <option [ngValue]="0">Select Supplier</option>
+                        <option *ngFor="let supplier of suppliers" [ngValue]="supplier.supplierId">
+                            {{ supplier.supplierName }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" name="quantity" [(ngModel)]="purchase.quantity" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Purchase Price (₹)</label>
+                    <input type="number" name="purchasePrice" [(ngModel)]="purchase.purchasePrice" min="0" step="0.01"
+                        required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="save-btn">Save Purchase</button>
+
+        </form>
+
+        <p class="success-message" *ngIf="successMessage">
+            {{ successMessage }}
+        </p>
+
+        <p class="error-message" *ngIf="errorMessage">
+            {{ errorMessage }}
+        </p>
+    </div>
+
+    <div class="purchase-card">
+        <h3>Purchase History</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Purchase ID</th>
+                        <th>Product</th>
+                        <th>Supplier</th>
+                        <th>Quantity</th>
+                        <th>Purchase Price</th>
+                        <th>Total Amount</th>
+                        <th>Purchase Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let item of purchases">
+                        <td>#{{ item.purchaseId }}</td>
+                        <td>{{ item.product?.productName || 'N/A' }}</td>
+                        <td>{{ item.supplier?.supplierName || 'N/A' }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>₹{{ item.purchasePrice }}</td>
+                        <td>₹{{ item.quantity * item.purchasePrice }}</td>
+                        <td>{{ item.purchaseDate | date:'dd MMM yyyy' }}</td>
+                    </tr>
+
+                    <tr *ngIf="purchases.length === 0">
+                        <td colspan="7" class="no-data">No purchases found.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

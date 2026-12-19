@@ -1,0 +1,96 @@
+<div class="sales-page">
+
+    <div class="page-heading">
+        <div>
+            <h2>Sales Management</h2>
+            <p>Manage your product sales and transactions</p>
+        </div>
+    </div>
+
+    <div class="sales-card">
+        <h3>Add New Sale</h3>
+
+        <form (ngSubmit)="addSale()">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Select Product</label>
+                    <select name="productId" [(ngModel)]="sale.productId" (ngModelChange)="onProductChange()" required>
+                        <option [ngValue]="0">Select Product</option>
+                        <option *ngFor="let product of products" [ngValue]="product.productId">
+                            {{ product.productName }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Available Stock</label>
+                    <input type="text" [value]="availableStock" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" name="quantity" [(ngModel)]="sale.quantity" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Selling Price (₹)</label>
+                    <input type="number" name="sellingPrice" [(ngModel)]="sale.sellingPrice" min="0" step="0.01"
+                        required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="save-btn">
+                Save Sale
+            </button>
+
+        </form>
+
+        <p class="success-message" *ngIf="successMessage">
+            {{ successMessage }}
+        </p>
+
+        <p class="error-message" *ngIf="errorMessage">
+            {{ errorMessage }}
+        </p>
+    </div>
+
+    <div class="sales-card">
+        <h3>Sales History</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sale ID</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Selling Price</th>
+                        <th>Total Amount</th>
+                        <th>Sale Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let item of sales">
+                        <td>#{{ item.saleId }}</td>
+                        <td>{{ item.product?.productName || 'N/A' }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>₹{{ item.sellingPrice }}</td>
+                        <td>₹{{ item.quantity * item.sellingPrice }}</td>
+                        <td>{{ item.saleDate | date:'dd MMM yyyy' }}</td>
+                    </tr>
+
+                    <tr *ngIf="sales.length === 0">
+                        <td colspan="6" class="no-data">
+                            No sales found.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

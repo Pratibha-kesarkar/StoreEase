@@ -1,0 +1,115 @@
+<div class="categories-page">
+
+    <div class="page-header">
+        <div>
+            <h2>Categories</h2>
+            <p>Manage your product categories</p>
+        </div>
+
+        <button class="add-btn" (click)="openAddForm()">
+            + Add Category
+        </button>
+    </div>
+
+    @if (showForm) {
+    <div class="form-container">
+
+        <h3>{{ isEditMode ? 'Edit Category' : 'Add New Category' }}</h3>
+
+        <form>
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Category Name</label>
+                    <input type="text" name="categoryName" [(ngModel)]="category.categoryName"
+                        placeholder="Enter category name">
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" name="description" [(ngModel)]="category.description"
+                        placeholder="Enter description">
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="isActive" [(ngModel)]="category.isActive">
+                        <option [ngValue]="true">Active</option>
+                        <option [ngValue]="false">Inactive</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="button" class="cancel-btn" (click)="cancelForm()">
+                    Cancel
+                </button>
+
+                <button type="button" class="save-btn" (click)="isEditMode ? updateCategory() : addCategory()">
+                    {{ isEditMode ? 'Update Category' : 'Save Category' }}
+                </button>
+
+            </div>
+        </form>
+    </div>
+    }
+
+    @if (errorMessage) {
+    <div class="error-message">
+        {{ errorMessage }}
+    </div>
+    }
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Category ID</th>
+                    <th>Category Name</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (item of categories; track item.categoryId) {
+                <tr>
+                    <td>{{ item.categoryId }}</td>
+                    <td>{{ item.categoryName }}</td>
+                    <td>{{ item.description }}</td>
+
+                    <td>
+                        <span class="status" [class.inactive]="!item.isActive">
+                            {{ item.isActive ? 'Active' : 'Inactive' }}
+                        </span>
+                    </td>
+
+                    <td class="action-buttons">
+
+                        <button class="edit-btn" (click)="editCategory(item)">
+                            Edit
+                        </button>
+
+                        <button class="delete-btn" (click)="deleteCategory(item.categoryId)">
+                            Delete
+                        </button>
+
+                    </td>
+                </tr>
+                } @empty {
+                <tr>
+                    <td colspan="5" class="empty-message">
+                        No categories found.
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+</div>

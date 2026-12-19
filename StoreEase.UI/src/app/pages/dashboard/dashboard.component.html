@@ -1,0 +1,47 @@
+<div class="main-content">
+    <h2>Dashboard Overview</h2>
+    <p>Welcome back! Here's what's happening with your inventory.</p>
+
+    @if (dashboardData) {
+    <div class="stats">
+        <div class="stat-card">
+            <span>Total Products</span>
+            <h2>{{ dashboardData.totalProducts }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Total Categories</span>
+            <h2>{{ dashboardData.totalCategories }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Total Suppliers</span>
+            <h2>{{ dashboardData.totalSuppliers }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Total Stock</span>
+            <h2>{{ dashboardData.totalStock }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Total Purchases</span>
+            <h2>{{ dashboardData.totalPurchases }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Total Sales</span>
+            <h2>{{ dashboardData.totalSales }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Low Stock Products</span>
+            <h2>{{ dashboardData.lowStockProducts }}</h2>
+        </div>
+    </div>
+    } @else if (errorMessage) {
+    <p>{{ errorMessage }}</p>
+    } @else {
+    <p>Loading dashboard data...</p>
+    }
+</div>

@@ -1,0 +1,30 @@
+<div class="dashboard">
+
+  <header class="header">
+    <div>
+      <h1>StoreEase</h1>
+      <p>Inventory Management System</p>
+    </div>
+
+    <div class="user-profile">Admin</div>
+  </header>
+
+  <aside class="sidebar">
+    <h3>MAIN MENU</h3>
+
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Dashboard
+    </a>
+
+    <a routerLink="/products" routerLinkActive="active">Products</a>
+    <a routerLink="/categories" routerLinkActive="active">Categories</a>
+    <a routerLink="/suppliers" routerLinkActive="active">Suppliers</a>
+    <a routerLink="/purchases" routerLinkActive="active">Purchases</a>
+    <a routerLink="/sales" routerLinkActive="active">Sales</a>
+  </aside>
+
+  <main class="page-container">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>
